@@ -8,7 +8,9 @@ library(forcats)
 library(purrr)
 
 org <- redivis$organization("levante")
-params <- org$dataset("levante_metadata_scoring:e97h")$table("item_parameters")$to_tibble()
+ds <- org$dataset("levante_metadata_scoring:e97h")$get()
+registry_version <- ds$properties$version$tag
+params <- ds$table("item_parameters")$to_tibble()
 items <- params |>
   rename(language = subset) |>
   mutate(language = na_if(language, "all_items")) |>
@@ -20,12 +22,11 @@ ds_url <- "https://stanford.redivis.com/datasets/e97h-009zz0c49"
 file_link <- \(file_id, version) glue("{ds_url}/files/{file_id}?v={version}")
 
 models <- items |>
-  select(task_code, language, itemtype, registry_version = model_registry_version,
-         n_runs = model_n_runs, added_at, file_id) |>
+  select(task_code, language, itemtype, n_runs = model_n_runs, added_at, file_id) |>
   distinct() |>
-  mutate(registry_version = registry_version |> str_remove("^v") |> str_replace_all("_", "."),
+  mutate(registry_version = registry_version |> str_remove("^v"),
          file_link = map2_chr(file_id, registry_version, file_link)) |>
-  mutate(itemtype = itemtype |> fct_recode("Rasch" = "rasch", "2PL" = "2pl"),
+  mutate(itemtype = itemtype |> fct_recode("Rasch" = "rasch", "2PL" = "2pl", "2PL" = "2plclass"),
          invariance_label = if_else(!is.na(language), "by language", "scalar invariant"))
 
 # pass to OJS
