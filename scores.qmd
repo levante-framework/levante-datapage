@@ -57,13 +57,14 @@ prep_scores = (sc) => {
       ...obj,
       adaptive: obj.adaptive ? "adaptive" : "non-adaptive",
       task_label: task_info[obj.task_code],
-      team: obj.team ? obj.team.replaceAll("_", "-") : obj.site.replaceAll("_", "-"),
-      dataset: obj.dataset.replaceAll("_", "-"),
+      team: (obj.team ?? obj.site)?.replaceAll("_", "-"),
+      dataset: obj.dataset?.replaceAll("_", "-"),
       date: parse_time(obj.time_started),
       scoring_method: obj.scoring_model === undefined ? obj.score_type : `IRT - ${obj.scoring_model}`
     })
   })
     .filter(d => d.task_label !== "NA")
+    .filter(d => d.score !== null && d.score !== undefined) // drop excluded/unscored runs
     .sort((a, b) => {
     const keysOrder = Object.keys(task_info);
     return keysOrder.indexOf(a.task_code) - keysOrder.indexOf(b.task_code);
