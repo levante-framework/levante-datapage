@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://levante-framework.github.io/levante-datapage/psychometrics.html</loc>
-    <lastmod>2026-12-17T03:03:37.687Z</lastmod>
-  </url>
-  <url>
-    <loc>https://levante-framework.github.io/levante-datapage/scores.html</loc>
-    <lastmod>2026-12-17T03:03:37.691Z</lastmod>
+    <loc>https://levante-framework.github.io/levante-datapage/index.html</loc>
+    <lastmod>2026-12-18T03:03:42.542Z</lastmod>
   </url>
   <url>
     <loc>https://levante-framework.github.io/levante-datapage/items.html</loc>
-    <lastmod>2026-12-17T03:03:37.687Z</lastmod>
+    <lastmod>2026-12-18T03:03:42.543Z</lastmod>
   </url>
   <url>
-    <loc>https://levante-framework.github.io/levante-datapage/index.html</loc>
-    <lastmod>2026-12-17T03:03:37.687Z</lastmod>
+    <loc>https://levante-framework.github.io/levante-datapage/scores.html</loc>
+    <lastmod>2026-12-18T03:03:42.548Z</lastmod>
+  </url>
+  <url>
+    <loc>https://levante-framework.github.io/levante-datapage/psychometrics.html</loc>
+    <lastmod>2026-12-18T03:03:42.543Z</lastmod>
   </url>
 </urlset>
